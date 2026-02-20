@@ -1,8 +1,10 @@
 namespace QuantityMeasurementApp;
-public enum LengthUnit 
+public enum LengthUnit
 {
     FEET,
-    INCHES
+    INCHES,
+    YARD,
+    CENTIMETERS
 }
 
 public class Length
@@ -27,12 +29,21 @@ public class Length
         {
             return Value/12.0;
         }
+        else if(Unit == LengthUnit.YARD)
+        {
+            return Value*3.0;
+        }
+        else if(Unit == LengthUnit.CENTIMETERS)
+        {
+            return Value/30.48;
+        }
         return -1;
     }
 
     private bool Compare(Length obj)
     {
-        return obj.ConvertToBaseUnit().CompareTo(this.ConvertToBaseUnit()) == 0;
+        double diff = Math.Abs(obj.ConvertToBaseUnit() - this.ConvertToBaseUnit());
+        return diff < 0.0001;
     }
 
     public override bool Equals(object? obj)

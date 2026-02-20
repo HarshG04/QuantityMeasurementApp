@@ -10,7 +10,7 @@ public class QuantityMeasurementApp
             string value1 = Console.ReadLine();
             if(!Double.TryParse(value1,out double val1)) throw new Exception("Length Data Is Not Numeric");
 
-            Console.Write("Enter Unit Type [0:FEET, 1:INCHES]: ");
+            Console.Write("Enter Unit Type [0:FEET,1:INCHES,2:YARD,3:CENTIMETERS]: ");
             string unitType1 = Console.ReadLine();
             if(!int.TryParse(unitType1,out int type1)) throw new Exception("Data Is Not Numeric");
 
@@ -21,7 +21,7 @@ public class QuantityMeasurementApp
             string value2 = Console.ReadLine();
             if(!Double.TryParse(value2,out double val2)) throw new Exception("Length Data Is Not Numeric");
 
-            Console.Write("Enter Unit Type [0:FEET, 1:INCHES]: ");
+            Console.Write("Enter Unit Type [0:FEET,1:INCHES,2:YARD,3:CENTIMETERS]: ");
             string unitType2 = Console.ReadLine();
             if(!int.TryParse(unitType2,out int type2)) throw new Exception("Data Is Not Numeric");
 
