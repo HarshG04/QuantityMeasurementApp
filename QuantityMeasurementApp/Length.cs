@@ -4,42 +4,40 @@ public class Length
 {
     
     public double Value{get;private set;}
-    private readonly LengthUnitEnums.LengthUnit Unit;
+    public LengthUnit Unit {get;private set;}
 
-    public Length(double value,LengthUnitEnums.LengthUnit unit)
+    public Length(double value,LengthUnit unit)
     {
         if(double.IsNaN(value) || double.IsInfinity(value)) throw new ArgumentException("Invalid Length Input");
-        if (!Enum.IsDefined(typeof(LengthUnitEnums.LengthUnit), unit)) throw new ArgumentException("Invalid Length Unit");
+        if (!Enum.IsDefined(typeof(LengthUnit), unit)) throw new ArgumentException("Invalid Length Unit");
         Value = value;
         Unit = unit;
     }
 
-    private double ConvertToBaseUnit()
+    private double ToBaseUnit()
     {
-        return Value*LengthUnitEnums.GetConversionRate(this.Unit);
+        return Unit.ConvertToBaseUnit(Value);
     }
 
     private bool Compare(Length obj)
     {
-        double diff = Math.Abs(obj.ConvertToBaseUnit() - this.ConvertToBaseUnit());
+        double diff = Math.Abs(ToBaseUnit() - obj.ToBaseUnit());
         return diff < 0.0001;
     }
 
-    public Length ConvertTo(LengthUnitEnums.LengthUnit targetUnit)
+    public Length ConvertTo(LengthUnit targetUnit)
     {
-        if (!Enum.IsDefined(typeof(LengthUnitEnums.LengthUnit), targetUnit)) throw new ArgumentException("Invalid Target Length Unit");
+        if (!Enum.IsDefined(typeof(LengthUnit), targetUnit)) throw new ArgumentException("Invalid Target Length Unit");
 
-        double sourceBaseValue = ConvertToBaseUnit();
-        double targetUnitConversion = LengthUnitEnums.GetConversionRate(targetUnit);
-
-        double targetLengthValue = sourceBaseValue/targetUnitConversion;
+        double sourceBaseValue = ToBaseUnit();
+        double targetLengthValue = targetUnit.ConvertFromBaseUnit(sourceBaseValue);
         return new Length(targetLengthValue,targetUnit);
     }
 
-    public static Length Convert(double lengthValue,LengthUnitEnums.LengthUnit sourceUnit,LengthUnitEnums.LengthUnit targetUnit)
+    public static Length Convert(double lengthValue,LengthUnit sourceUnit,LengthUnit targetUnit)
     {
-        if (!Enum.IsDefined(typeof(LengthUnitEnums.LengthUnit), sourceUnit)) throw new ArgumentException("Invalid Source Length Unit");
-        if (!Enum.IsDefined(typeof(LengthUnitEnums.LengthUnit), targetUnit)) throw new ArgumentException("Invalid Target Length Unit");
+        if (!Enum.IsDefined(typeof(LengthUnit), sourceUnit)) throw new ArgumentException("Invalid Source Length Unit");
+        if (!Enum.IsDefined(typeof(LengthUnit), targetUnit)) throw new ArgumentException("Invalid Target Length Unit");
 
         Length sourceLength = new Length(lengthValue,sourceUnit);
         return sourceLength.ConvertTo(targetUnit);
@@ -54,8 +52,8 @@ public class Length
             return new Length(Value+sourceLength.Value,Unit);
         }
 
-        double addedLengthValue = ConvertToBaseUnit() + sourceLength.ConvertToBaseUnit();
-        addedLengthValue = Convert(addedLengthValue,LengthUnitEnums.LengthUnit.FEET,Unit).Value;
+        double addedLengthValue = ToBaseUnit() + sourceLength.ToBaseUnit();
+        addedLengthValue = Convert(addedLengthValue,LengthUnit.FEET,Unit).Value;
 
         Length addedLength = new Length(addedLengthValue,Unit);
 
@@ -72,21 +70,21 @@ public class Length
             return new Length(sourceLength1.Value+sourceLength2.Value,sourceLength1.Unit);
         }
 
-        double addedLengthValue = sourceLength1.ConvertToBaseUnit() + sourceLength2.ConvertToBaseUnit();
-        addedLengthValue = Convert(addedLengthValue,LengthUnitEnums.LengthUnit.FEET,sourceLength1.Unit).Value;
+        double addedLengthValue = sourceLength1.ToBaseUnit() + sourceLength2.ToBaseUnit();
+        addedLengthValue = Convert(addedLengthValue,LengthUnit.FEET,sourceLength1.Unit).Value;
 
         Length addedLength = new Length(addedLengthValue,sourceLength1.Unit);
 
         return addedLength;
     }
-    public static Length Add(double value1,LengthUnitEnums.LengthUnit unit1,double value2,LengthUnitEnums.LengthUnit unit2)
+    public static Length Add(double value1,LengthUnit unit1,double value2,LengthUnit unit2)
     {
         Length sourceLength1 = new Length(value1,unit1);
         Length sourceLength2 = new Length(value2,unit2);
 
         return sourceLength1.Add(sourceLength2);
     }
-    public Length Add(Length length1,Length length2,LengthUnitEnums.LengthUnit targetUnit)
+    public Length Add(Length length1,Length length2,LengthUnit targetUnit)
     {
         if(length1==null || length2==null) throw new ArgumentException("Parameters Can not be NULL");
         
@@ -94,7 +92,7 @@ public class Length
 
     }
 
-    public Length Add(Length length,LengthUnitEnums.LengthUnit targetUnit)
+    public Length Add(Length length,LengthUnit targetUnit)
     {
         if(length==null) throw new ArgumentException("Parameters Can not be NULL");
         return ConvertTo(targetUnit).Add(length.ConvertTo(targetUnit));
@@ -112,7 +110,7 @@ public class Length
     
     public override int GetHashCode()
     {
-        return this.ConvertToBaseUnit().GetHashCode();
+        return ToBaseUnit().GetHashCode();
     }
 
     public override string ToString()

@@ -18,10 +18,10 @@ public class QuantityMeasurementApp
             string targetLengthUnit = Console.ReadLine();
             if(!int.TryParse(targetLengthUnit,out int targetUnit)) throw new ArgumentException("Input Is Not Numeric");
 
-            Length sourceToTargetResult1 = DemonstrateLengthConversion(lengthValue,(LengthUnitEnums.LengthUnit)sourceUnit,(LengthUnitEnums.LengthUnit)targetUnit);
+            Length sourceToTargetResult1 = DemonstrateLengthConversion(lengthValue,(LengthUnit)sourceUnit,(LengthUnit)targetUnit);
             
-            Length sourceLength = new Length(lengthValue,(LengthUnitEnums.LengthUnit)sourceUnit);
-            Length sourceToTargetResult2 = DemonstrateLengthConversion(sourceLength,(LengthUnitEnums.LengthUnit)targetUnit);
+            Length sourceLength = new Length(lengthValue,(LengthUnit)sourceUnit);
+            Length sourceToTargetResult2 = DemonstrateLengthConversion(sourceLength,(LengthUnit)targetUnit);
 
             Console.WriteLine("Result by directly converting the Length Value from Source Unit to Target Unit");
             Console.WriteLine(sourceLength +" = "+ sourceToTargetResult1);
@@ -39,12 +39,12 @@ public class QuantityMeasurementApp
     
     }
 
-    public static Length DemonstrateLengthConversion(double lengthValue,LengthUnitEnums.LengthUnit fromUnit,LengthUnitEnums.LengthUnit toUnit)
+    public static Length DemonstrateLengthConversion(double lengthValue,LengthUnit fromUnit,LengthUnit toUnit)
     {
         Length targetLength = Length.Convert(lengthValue,fromUnit,toUnit);
         return targetLength;
     }
-    public static Length DemonstrateLengthConversion(Length sourceLength, LengthUnitEnums.LengthUnit toUnit)
+    public static Length DemonstrateLengthConversion(Length sourceLength, LengthUnit toUnit)
     {
         Length targetLength = sourceLength.ConvertTo(toUnit);
         return targetLength;
@@ -54,7 +54,7 @@ public class QuantityMeasurementApp
         return length1.Equals(length2);
     }
 
-    public static bool DemonstrateLengthComparison(double lengthValue1,LengthUnitEnums.LengthUnit sourceUnit1,double lengthValue2,LengthUnitEnums.LengthUnit sourceUnit2)
+    public static bool DemonstrateLengthComparison(double lengthValue1,LengthUnit sourceUnit1,double lengthValue2,LengthUnit sourceUnit2)
     {
         Length length1 = new Length(lengthValue1,sourceUnit1);
         Length length2 = new Length(lengthValue1,sourceUnit2);
@@ -66,11 +66,11 @@ public class QuantityMeasurementApp
     {
         return length1.Add(length2);
     }
-    public static Length Add(double value1,LengthUnitEnums.LengthUnit unit1,double value2,LengthUnitEnums.LengthUnit unit2)
+    public static Length Add(double value1,LengthUnit unit1,double value2,LengthUnit unit2)
     {
         return Length.Add(value1,unit1,value2,unit2);
     }
-    public static Length DemonstrateLengthAddition(Length length1,Length length2,LengthUnitEnums.LengthUnit? targetUnit)
+    public static Length DemonstrateLengthAddition(Length length1,Length length2,LengthUnit? targetUnit)
     {
         if(length1 == null || length2==null || targetUnit==null) throw new ArgumentException("Parameters Can not be NULL");
 
