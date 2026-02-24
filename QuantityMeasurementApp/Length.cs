@@ -1,43 +1,22 @@
 namespace QuantityMeasurementApp;
-public enum LengthUnit
-{
-    FEET,
-    INCHES,
-    YARD,
-    CENTIMETERS
-}
 
 public class Length
 {
+    
     private readonly double Value;
-    private readonly LengthUnit Unit;
+    private readonly LengthUnitEnums.LengthUnit Unit;
 
-    public Length(double value,LengthUnit unit)
+    public Length(double value,LengthUnitEnums.LengthUnit unit)
     {
-        if (!Enum.IsDefined(typeof(LengthUnit), unit)) throw new Exception("Invalid Length Unit");
+        if(double.IsNaN(value) || double.IsInfinity(value)) throw new ArgumentException("Invalid Length Input");
+        if (!Enum.IsDefined(typeof(LengthUnitEnums.LengthUnit), unit)) throw new ArgumentException("Invalid Length Unit");
         Value = value;
         Unit = unit;
     }
 
     private double ConvertToBaseUnit()
     {
-        if(Unit == LengthUnit.FEET)
-        {
-            return Value * 1.0;
-        }
-        else if(Unit == LengthUnit.INCHES)
-        {
-            return Value/12.0;
-        }
-        else if(Unit == LengthUnit.YARD)
-        {
-            return Value*3.0;
-        }
-        else if(Unit == LengthUnit.CENTIMETERS)
-        {
-            return Value/30.48;
-        }
-        return -1;
+        return Value*LengthUnitEnums.GetConversionRate(this.Unit);
     }
 
     private bool Compare(Length obj)
@@ -46,17 +25,41 @@ public class Length
         return diff < 0.0001;
     }
 
+    public Length ConvertTo(LengthUnitEnums.LengthUnit targetUnit)
+    {
+        if (!Enum.IsDefined(typeof(LengthUnitEnums.LengthUnit), targetUnit)) throw new ArgumentException("Invalid Target Length Unit");
+
+        double sourceBaseValue = ConvertToBaseUnit();
+        double targetUnitConversion = LengthUnitEnums.GetConversionRate(targetUnit);
+
+        double targetLengthValue = sourceBaseValue/targetUnitConversion;
+        return new Length(targetLengthValue,targetUnit);
+    }
+
+    public static Length Convert(double lengthValue,LengthUnitEnums.LengthUnit sourceUnit,LengthUnitEnums.LengthUnit targetUnit)
+    {
+        if (!Enum.IsDefined(typeof(LengthUnitEnums.LengthUnit), sourceUnit)) throw new ArgumentException("Invalid Source Length Unit");
+        if (!Enum.IsDefined(typeof(LengthUnitEnums.LengthUnit), targetUnit)) throw new ArgumentException("Invalid Target Length Unit");
+
+        Length sourceLength = new Length(lengthValue,sourceUnit);
+        return sourceLength.ConvertTo(targetUnit);
+    }
+
     public override bool Equals(object? obj)
     {
-        if(obj==null || obj is not Length) return false;
         if(this==obj) return true;
+        if(obj is not Length other) return false;
 
-        return Compare(obj as Length);
+        return Compare(other);
     }
     
-
     public override int GetHashCode()
     {
         return this.ConvertToBaseUnit().GetHashCode();
+    }
+
+    public override string ToString()
+    {
+        return $"{Value} {Unit}";
     }
 }

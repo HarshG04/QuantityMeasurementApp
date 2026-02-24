@@ -1,41 +1,46 @@
-﻿namespace QuantityMeasurementApp;
+﻿using QuantityMeasurementApp;
 
-public class QuantityMeasurementApp
+namespace QuantityMeasurementApp;
+
+public class QuantityMeasurementAppMain
 {
     public static void Main(string[] args)
     {
         try
         {
-            Console.Write("Enter First Length Value: ");
-            string value1 = Console.ReadLine();
-            if(!Double.TryParse(value1,out double val1)) throw new Exception("Length Data Is Not Numeric");
+            IQuantityLength utility = new QuantityLengthUtilityImpl();
+            Console.Write("Enter Length Value: ");
+            string inputValue = Console.ReadLine();
+            if(!Double.TryParse(inputValue,out double lengthValue)) throw new ArgumentException("Length Data Is Not Numeric");
 
-            Console.Write("Enter Unit Type [0:FEET,1:INCHES,2:YARD,3:CENTIMETERS]: ");
-            string unitType1 = Console.ReadLine();
-            if(!int.TryParse(unitType1,out int type1)) throw new Exception("Data Is Not Numeric");
+            Console.Write("Enter Source Length Unit [0:FEET,1:INCHES,2:YARD,3:CENTIMETERS]: ");
+            string sourceLengthUnit = Console.ReadLine();
+            if(!int.TryParse(sourceLengthUnit,out int sourceUnit)) throw new ArgumentException("Input Is Not Numeric");
 
-            Length l1 = new Length(val1,(LengthUnit)type1);
+            Console.Write("Enter Target Length Unit [0:FEET,1:INCHES,2:YARD,3:CENTIMETERS]: ");
+            string targetLengthUnit = Console.ReadLine();
+            if(!int.TryParse(targetLengthUnit,out int targetUnit)) throw new ArgumentException("Input Is Not Numeric");
+
+            Length sourceToTargetResult1 = utility.DemonstrateLengthConversion(lengthValue,(LengthUnitEnums.LengthUnit)sourceUnit,(LengthUnitEnums.LengthUnit)targetUnit);
+            
+            Length sourceLength = new Length(lengthValue,(LengthUnitEnums.LengthUnit)sourceUnit);
+            Length sourceToTargetResult2 = utility.DemonstrateLengthConversion(sourceLength,(LengthUnitEnums.LengthUnit)targetUnit);
+
+            Console.WriteLine("Result by directly converting the Length Value from Source Unit to Target Unit");
+            Console.WriteLine(sourceLength +" = "+ sourceToTargetResult1);
+
+            Console.WriteLine("Result by creating a Object of Source Unit and converting it into Target Unit");
+            Console.WriteLine(sourceLength +" = "+ sourceToTargetResult2);
 
 
-            Console.Write("Enter Second Length Value: ");
-            string value2 = Console.ReadLine();
-            if(!Double.TryParse(value2,out double val2)) throw new Exception("Length Data Is Not Numeric");
-
-            Console.Write("Enter Unit Type [0:FEET,1:INCHES,2:YARD,3:CENTIMETERS]: ");
-            string unitType2 = Console.ReadLine();
-            if(!int.TryParse(unitType2,out int type2)) throw new Exception("Data Is Not Numeric");
-
-            Length l2 = new Length(val2,(LengthUnit)type2);
-
-            Console.WriteLine("Is Equal: " + l1.Equals(l2));
 
         }
-        catch(Exception e)
+        catch(ArgumentException e)
         {
             Console.WriteLine("Message: "+e.Message);
         }
-        
-
-
+    
     }
+
+    
 }

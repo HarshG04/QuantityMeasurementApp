@@ -1,306 +1,181 @@
-﻿namespace QuantityMeasurementApp.Tests;
-
-[TestClass]
-public class LengthTests
+﻿namespace QuantityMeasurementApp.Tests
 {
-    [TestMethod]
-    public void Equals_SameFeetValue_ReturnsTrue()
+    [TestClass]
+    public class LengthTests
     {
-        // Arrange
-        Length l1 = new Length(1.0, LengthUnit.FEET);
-        Length l2 = new Length(1.0, LengthUnit.FEET);
+        private IQuantityLength _utility;
 
-        // Act
-        bool output = l1.Equals(l2);
-
-        // Assert
-        Assert.IsTrue(output);
-    }
-
-    [TestMethod]
-    public void Equals_SameInchesValue_ReturnsTrue()
-    {
-        // Arrange
-        Length l1 = new Length(1.0, LengthUnit.INCHES);
-        Length l2 = new Length(1.0, LengthUnit.INCHES);
-        bool expectedOutput = true;
-
-        // Act
-        bool output = l1.Equals(l2);
-
-        // Assert
-        Assert.IsTrue(output);
-    }
-
-    [TestMethod]
-    public void Equals_FeetToInchesEquivalent_ReturnsTrue()
-    {
-        // Arrange
-        Length l1 = new Length(1.0, LengthUnit.FEET);
-        Length l2 = new Length(12.0, LengthUnit.INCHES);
-        bool expectedOutput = true;
-
-        // Act
-        bool output = l1.Equals(l2);
-
-        // Assert
-        Assert.IsTrue(output);
-    }
-
-    [TestMethod]
-    public void Equals_InchesToFeetEquivalent_ReturnsTrue()
-    {
-        // Arrange
-        Length l1 = new Length(12.0, LengthUnit.INCHES);
-        Length l2 = new Length(1.0, LengthUnit.FEET);
-        bool expectedOutput = true;
-
-        // Act
-        bool output = l1.Equals(l2);
-
-        // Assert
-        Assert.IsTrue(output);
-    }
-
-    [TestMethod]
-    public void Equals_DifferentFeetValue_ReturnsFalse()
-    {
-        // Arrange
-        Length l1 = new Length(1.0, LengthUnit.FEET);
-        Length l2 = new Length(2.0, LengthUnit.FEET);
-        bool expectedOutput = false;
-
-        // Act
-        bool output = l1.Equals(l2);
-
-        // Assert
-        Assert.IsFalse(output);
-    }
-
-    [TestMethod]
-    public void Equals_DifferentInchesValue_ReturnsFalse()
-    {
-        // Arrange
-        Length l1 = new Length(1.0, LengthUnit.INCHES);
-        Length l2 = new Length(2.0, LengthUnit.INCHES);
-        bool expectedOutput = false;
-
-        // Act
-        bool output = l1.Equals(l2);
-
-        // Assert
-        Assert.IsFalse(output);
-    }
-
-    [TestMethod]
-    public void Equals_NullComparison_ReturnsFalse()
-    {
-        // Arrange
-        Length l1 = new Length(1.0, LengthUnit.FEET);
-        Length l2 = null;
-        bool expectedOutput = false;
-
-        // Act
-        bool output = l1.Equals(l2);
-
-        // Assert
-        Assert.IsFalse(output);
-    }
-
-    [TestMethod]
-    public void Equals_NonLengthObject_ReturnsFalse()
-    {
-        // Arrange
-        Length l1 = new Length(1.0, LengthUnit.FEET);
-        bool expectedOutput = false;
-
-        // Act
-        bool output = l1.Equals("abc");
-
-        // Assert
-        Assert.IsFalse(output);
-    }
-
-    [TestMethod]
-    public void Equals_InvalidUnit_ThrowsException()
-    {
-        Assert.Throws<Exception>(() =>
+        [TestInitialize]
+        public void TestInitialize()
         {
-            var invalid = new Length(5.0, (LengthUnit)10);
-        });
-    }
+            _utility = new QuantityLengthUtilityImpl();
+        }
 
-    [TestMethod]
-    public void Equals_SameReference_ReturnsTrue()
-    {
-        // Arrange
-        Length l1 = new Length(1.0, LengthUnit.FEET);
-        bool expectedOutput = true;
-
-        // Act
-        bool output = l1.Equals(l1);
-
-        // Assert
-        Assert.IsTrue(output);
-    }
-
-    [TestMethod]
-    public void Equals_YardToYard_SameValue_ReturnsTrue()
-    {
-        // Arrange
-        Length l1 = new Length(1.0, LengthUnit.YARD);
-        Length l2 = new Length(1.0, LengthUnit.YARD);
-
-        // Act
-        bool output = l1.Equals(l2);
-
-        // Assert
-        Assert.IsTrue(output);
-    }
-
-    [TestMethod]
-    public void Equals_YardToYard_DifferentValue_ReturnsFalse()
-    {
-        Length l1 = new Length(1.0, LengthUnit.YARD);
-        Length l2 = new Length(2.0, LengthUnit.YARD);
-
-        Assert.IsFalse(l1.Equals(l2));
-    }
-
-    [TestMethod]
-    public void Equals_YardToFeet_EquivalentValue_ReturnsTrue()
-    {
-        Length yard = new Length(1.0, LengthUnit.YARD);
-        Length feet = new Length(3.0, LengthUnit.FEET);
-
-        Assert.IsTrue(yard.Equals(feet));
-    }
-
-    [TestMethod]
-    public void Equals_FeetToYard_EquivalentValue_ReturnsTrue()
-    {
-        Length feet = new Length(3.0, LengthUnit.FEET);
-        Length yard = new Length(1.0, LengthUnit.YARD);
-
-        Assert.IsTrue(feet.Equals(yard));
-    }
-
-    [TestMethod]
-    public void Equals_YardToInches_EquivalentValue_ReturnsTrue()
-    {
-        Length yard = new Length(1.0, LengthUnit.YARD);
-        Length inches = new Length(36.0, LengthUnit.INCHES);
-
-        Assert.IsTrue(yard.Equals(inches));
-    }
-
-    [TestMethod]
-    public void Equals_InchesToYard_EquivalentValue_ReturnsTrue()
-    {
-        Length inches = new Length(36.0, LengthUnit.INCHES);
-        Length yard = new Length(1.0, LengthUnit.YARD);
-
-        Assert.IsTrue(inches.Equals(yard));
-    }
-
-    [TestMethod]
-    public void Equals_YardToFeet_NonEquivalentValue_ReturnsFalse()
-    {
-        Length yard = new Length(1.0, LengthUnit.YARD);
-        Length feet = new Length(2.0, LengthUnit.FEET);
-
-        Assert.IsFalse(yard.Equals(feet));
-    }
-
-    [TestMethod]
-    public void Equals_CentimetersToInches_EquivalentValue_ReturnsTrue()
-    {
-        Length cm = new Length(1.0, LengthUnit.CENTIMETERS);
-        Length inches = new Length(0.393701, LengthUnit.INCHES);
-
-        Assert.IsTrue(cm.Equals(inches));
-    }
-
-    [TestMethod]
-    public void Equals_CentimetersToFeet_NonEquivalentValue_ReturnsFalse()
-    {
-        Length cm = new Length(1.0, LengthUnit.CENTIMETERS);
-        Length feet = new Length(1.0, LengthUnit.FEET);
-
-        Assert.IsFalse(cm.Equals(feet));
-    }
-
-    [TestMethod]
-    public void Equals_MultiUnit_TransitiveProperty_ReturnsTrue()
-    {
-        Length yard = new Length(1.0, LengthUnit.YARD);
-        Length feet = new Length(3.0, LengthUnit.FEET);
-        Length inches = new Length(36.0, LengthUnit.INCHES);
-
-        bool condition = yard.Equals(feet) && feet.Equals(inches) && yard.Equals(inches);
-
-        Assert.IsTrue(condition);
-    }
-
-    [TestMethod]
-    public void Equals_YardSameReference_ReturnsTrue()
-    {
-        Length yard = new Length(5.0, LengthUnit.YARD);
-
-        Assert.IsTrue(yard.Equals(yard));
-    }
-
-    [TestMethod]
-    public void Equals_YardNullComparison_ReturnsFalse()
-    {
-        Length yard = new Length(1.0, LengthUnit.YARD);
-
-        Assert.IsFalse(yard.Equals(null));
-    }
-
-    [TestMethod]
-    public void Equals_YardWithInvalidUnit_ThrowsException()
-    {
-        Assert.Throws<Exception>(() =>
+        [TestCleanup]
+        public void TestCleanUp()
         {
-            var invalid = new Length(5.0, (LengthUnit)(-1));
-        });
-    }
+            _utility = null;
+        }
 
-    [TestMethod]
-    public void Equals_CentimetersSameReference_ReturnsTrue()
-    {
-        Length cm = new Length(10.0, LengthUnit.CENTIMETERS);
-
-        Assert.IsTrue(cm.Equals(cm));
-    }
-
-    [TestMethod]
-    public void Equals_CentimetersWithInvalidUnit_ThrowsException()
-    {
-        Assert.Throws<Exception>(() =>
+        [TestMethod]
+        public void DemonstrateLengthConversion_FeetToInch_ReturnsConvertedInches()
         {
-            var invalid = new Length(10.0, (LengthUnit)(-5));
-        });
-    }
+            double value = 1.0;
+            var fromUnit = LengthUnitEnums.LengthUnit.FEET;
+            var toUnit = LengthUnitEnums.LengthUnit.INCHES;
+            Length expectedResult = new Length(12, toUnit);
 
-    [TestMethod]
-    public void Equals_CentimetersNullComparison_ReturnsFalse()
-    {
-        Length cm = new Length(10.0, LengthUnit.CENTIMETERS);
+            Length output1 = _utility.DemonstrateLengthConversion(value, fromUnit, toUnit);
+            Length output2 = _utility.DemonstrateLengthConversion(new Length(value, fromUnit), toUnit);
 
-        Assert.IsFalse(cm.Equals(null));
-    }
+            Assert.AreEqual(expectedResult, output1, "Method With Raw Parameters Failed");
+            Assert.AreEqual(expectedResult, output2, "Method With Object Parameter Failed");
+        }
 
-    [TestMethod]
-    public void Equals_AllUnits_ComplexScenario_ReturnsTrue()
-    {
-        Length yard = new Length(2.0, LengthUnit.YARD);
-        Length feet = new Length(6.0, LengthUnit.FEET);
-        Length inches = new Length(72.0, LengthUnit.INCHES);
+        [TestMethod]
+        public void DemonstrateLengthConversion_InchesToFeet_ReturnsConvertedFeet()
+        {
+            double value = 24.0;
+            var fromUnit = LengthUnitEnums.LengthUnit.INCHES;
+            var toUnit = LengthUnitEnums.LengthUnit.FEET;
+            Length expectedResult = new Length(2, toUnit);
 
-        bool result = yard.Equals(feet) && feet.Equals(inches) && yard.Equals(inches);
+            Length output1 = _utility.DemonstrateLengthConversion(value, fromUnit, toUnit);
+            Length output2 = _utility.DemonstrateLengthConversion(new Length(value, fromUnit), toUnit);
 
-        Assert.IsTrue(result);
+            Assert.AreEqual(expectedResult, output1);
+            Assert.AreEqual(expectedResult, output2);
+        }
+
+        [TestMethod]
+        public void DemonstrateLengthConversion_YardToInches_ReturnsConvertedInches()
+        {
+            double value = 1.0;
+            var fromUnit = LengthUnitEnums.LengthUnit.YARDS;
+            var toUnit = LengthUnitEnums.LengthUnit.INCHES;
+            Length expectedResult = new Length(36, toUnit);
+
+            Length output1 = _utility.DemonstrateLengthConversion(value, fromUnit, toUnit);
+            Length output2 = _utility.DemonstrateLengthConversion(new Length(value, fromUnit), toUnit);
+
+            Assert.AreEqual(expectedResult, output1);
+            Assert.AreEqual(expectedResult, output2);
+        }
+
+        [TestMethod]
+        public void DemonstrateLengthConversion_InchesToYard_ReturnsConvertedYard()
+        {
+            double value = 72.0;
+            var fromUnit = LengthUnitEnums.LengthUnit.INCHES;
+            var toUnit = LengthUnitEnums.LengthUnit.YARDS;
+            Length expectedResult = new Length(2, toUnit);
+
+            Length output1 = _utility.DemonstrateLengthConversion(value, fromUnit, toUnit);
+            Length output2 = _utility.DemonstrateLengthConversion(new Length(value, fromUnit), toUnit);
+
+            Assert.AreEqual(expectedResult, output1);
+            Assert.AreEqual(expectedResult, output2);
+        }
+
+        [TestMethod]
+        public void DemonstrateLengthConversion_CentimeterToInches_ReturnsConvertedInches()
+        {
+            double value = 2.54;
+            var fromUnit = LengthUnitEnums.LengthUnit.CENTIMETERS;
+            var toUnit = LengthUnitEnums.LengthUnit.INCHES;
+            Length expectedResult = new Length(1, toUnit);
+
+            Length output1 = _utility.DemonstrateLengthConversion(value, fromUnit, toUnit);
+            Length output2 = _utility.DemonstrateLengthConversion(new Length(value, fromUnit), toUnit);
+
+            Assert.AreEqual(expectedResult, output1);
+            Assert.AreEqual(expectedResult, output2);
+        }
+
+        [TestMethod]
+        public void DemonstrateLengthConversion_FeetToYard_ReturnsConvertedYard()
+        {
+            double value = 6.0;
+            var fromUnit = LengthUnitEnums.LengthUnit.FEET;
+            var toUnit = LengthUnitEnums.LengthUnit.YARDS;
+            Length expectedResult = new Length(2, toUnit);
+
+            Length output1 = _utility.DemonstrateLengthConversion(value, fromUnit, toUnit);
+            Length output2 = _utility.DemonstrateLengthConversion(new Length(value, fromUnit), toUnit);
+
+            Assert.AreEqual(expectedResult, output1);
+            Assert.AreEqual(expectedResult, output2);
+        }
+
+        [TestMethod]
+        public void DemonstrateLengthConversion_RoundTrip_ReturnsOriginalValue()
+        {
+            double value = 5.0;
+            var unitA = LengthUnitEnums.LengthUnit.FEET;
+            var unitB = LengthUnitEnums.LengthUnit.INCHES;
+
+            Length first = _utility.DemonstrateLengthConversion(value, unitA, unitB);
+            Length second = _utility.DemonstrateLengthConversion(first, unitA);
+
+            Length expectedResult = new Length(value, unitA);
+
+            Assert.AreEqual(expectedResult, second);
+        }
+
+        [TestMethod]
+        public void DemonstrateLengthConversion_ZeroValue_ReturnsZero()
+        {
+            double value = 0.0;
+            var fromUnit = LengthUnitEnums.LengthUnit.FEET;
+            var toUnit = LengthUnitEnums.LengthUnit.INCHES;
+            Length expectedResult = new Length(0, toUnit);
+
+            Length output1 = _utility.DemonstrateLengthConversion(value, fromUnit, toUnit);
+            Length output2 = _utility.DemonstrateLengthConversion(new Length(value, fromUnit), toUnit);
+
+            Assert.AreEqual(expectedResult, output1);
+            Assert.AreEqual(expectedResult, output2);
+        }
+
+        [TestMethod]
+        public void DemonstrateLengthConversion_NegativeValue_ReturnsConvertedNegative()
+        {
+            double value = -1.0;
+            var fromUnit = LengthUnitEnums.LengthUnit.FEET;
+            var toUnit = LengthUnitEnums.LengthUnit.INCHES;
+            Length expectedResult = new Length(-12, toUnit);
+
+            Length output1 = _utility.DemonstrateLengthConversion(value, fromUnit, toUnit);
+            Length output2 = _utility.DemonstrateLengthConversion(new Length(value, fromUnit), toUnit);
+
+            Assert.AreEqual(expectedResult, output1);
+            Assert.AreEqual(expectedResult, output2);
+        }
+
+        [TestMethod]
+        public void DemonstrateLengthConversion_InvalidUnit_ThrowsArgumentException()
+        {
+            double value = 1.0;
+            var invalidUnit = (LengthUnitEnums.LengthUnit)(-1);
+
+            Assert.Throws<ArgumentException>(() =>
+            {
+                _utility.DemonstrateLengthConversion(value, invalidUnit, LengthUnitEnums.LengthUnit.FEET);
+            });
+        }
+
+        [TestMethod]
+        public void DemonstrateLengthConversion_NaNOrInfinite_ThrowsArgumentException()
+        {
+            double value = double.NaN;
+
+            Assert.Throws<ArgumentException>(() =>
+            {
+                _utility.DemonstrateLengthConversion(
+                    value,
+                    LengthUnitEnums.LengthUnit.FEET,
+                    LengthUnitEnums.LengthUnit.INCHES);
+            });
+        }
     }
 }
