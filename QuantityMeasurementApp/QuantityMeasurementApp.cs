@@ -70,5 +70,12 @@ public class QuantityMeasurementApp
     {
         return Length.Add(value1,unit1,value2,unit2);
     }
+    public static Length DemonstrateLengthAddition(Length length1,Length length2,LengthUnitEnums.LengthUnit? targetUnit)
+    {
+        if(length1 == null || length2==null || targetUnit==null) throw new ArgumentException("Parameters Can not be NULL");
+
+        return length1.Add(length2,targetUnit.Value);
+    }
+
     
 }

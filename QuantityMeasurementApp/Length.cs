@@ -3,7 +3,7 @@ namespace QuantityMeasurementApp;
 public class Length
 {
     
-    private readonly double Value;
+    public double Value{get;private set;}
     private readonly LengthUnitEnums.LengthUnit Unit;
 
     public Length(double value,LengthUnitEnums.LengthUnit unit)
@@ -67,7 +67,7 @@ public class Length
         if(sourceLength1==null) throw new ArgumentException("Source Length Can not be Null");
         if(sourceLength2==null) throw new ArgumentException("Target Length Can not be Null");
 
-        if (sourceLength1.Unit.Equals(sourceLength2))
+        if (sourceLength1.Unit.Equals(sourceLength2.Unit))
         {
             return new Length(sourceLength1.Value+sourceLength2.Value,sourceLength1.Unit);
         }
@@ -86,6 +86,21 @@ public class Length
 
         return sourceLength1.Add(sourceLength2);
     }
+    public Length Add(Length length1,Length length2,LengthUnitEnums.LengthUnit targetUnit)
+    {
+        if(length1==null || length2==null) throw new ArgumentException("Parameters Can not be NULL");
+        
+        return length1.ConvertTo(targetUnit).Add(length2.ConvertTo(targetUnit));
+
+    }
+
+    public Length Add(Length length,LengthUnitEnums.LengthUnit targetUnit)
+    {
+        if(length==null) throw new ArgumentException("Parameters Can not be NULL");
+        return ConvertTo(targetUnit).Add(length.ConvertTo(targetUnit));
+    }
+
+
 
     public override bool Equals(object? obj)
     {
